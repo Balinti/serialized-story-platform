@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import GoogleAuth from '@/components/GoogleAuth';
 
 export default function HomePage() {
   return (
@@ -15,9 +16,7 @@ export default function HomePage() {
             <span className="font-bold text-xl text-gray-900">Serialized</span>
           </div>
           <nav className="flex items-center gap-4">
-            <Link href="/auth/sign-in" className="text-gray-600 hover:text-gray-900">
-              Sign in
-            </Link>
+            <GoogleAuth />
             <Link
               href="/app/try"
               className="px-4 py-2 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition-colors"
