@@ -10,6 +10,7 @@ import EpisodeList from '@/components/EpisodeList';
 import EpisodeActions from '@/components/EpisodeActions';
 import ReaderNotes from '@/components/ReaderNotes';
 import SoftSignupPrompt from '@/components/SoftSignupPrompt';
+import GoogleAuth from '@/components/GoogleAuth';
 
 export default function TryPage() {
   const [currentEpisode, setCurrentEpisode] = useState<DemoEpisode>(demoSerial.episodes[0]);
@@ -45,12 +46,7 @@ export default function TryPage() {
           </Link>
           <div className="flex items-center gap-4">
             <span className="text-sm text-gray-500 hidden sm:block">Demo Mode</span>
-            <Link
-              href="/auth/sign-up"
-              className="px-4 py-2 bg-indigo-600 text-white rounded-lg font-medium text-sm hover:bg-indigo-700 transition-colors"
-            >
-              Create account
-            </Link>
+            <GoogleAuth />
           </div>
         </div>
       </header>

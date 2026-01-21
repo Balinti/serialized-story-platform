@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import Header from '@/components/Header';
 import EpisodeReader from './EpisodeReader';
 
 interface EpisodePageProps {
@@ -82,34 +83,7 @@ export default async function EpisodePage({ params }: EpisodePageProps) {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="border-b bg-white sticky top-0 z-10">
-        <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
-                <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                </svg>
-              </div>
-            </Link>
-            <Link href={`/s/${slug}`} className="text-gray-600 hover:text-gray-900 text-sm">
-              {serial.title}
-            </Link>
-          </div>
-          <nav className="flex items-center gap-4">
-            <Link href="/auth/sign-in" className="text-gray-600 hover:text-gray-900 text-sm">
-              Sign in
-            </Link>
-            <Link
-              href="/auth/sign-up"
-              className="px-4 py-2 bg-indigo-600 text-white rounded-lg font-medium text-sm hover:bg-indigo-700 transition-colors"
-            >
-              Sign up
-            </Link>
-          </nav>
-        </div>
-      </header>
+      <Header serialTitle={serial.title} serialSlug={slug} />
 
       <main className="max-w-3xl mx-auto px-4 py-8">
         {showPaywall ? (
